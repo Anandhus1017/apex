@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build & Test Outputs
+dist/
+build/
+coverage/
+.pytest_cache/
+.mypy_cache/
+
+# AI Artifacts & Notebooks
+ai-services/artifacts/*
+!ai-services/artifacts/.gitkeep
+.ipynb_checkpoints/
+
+# Infrastructure State
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Logs
+*.log
+

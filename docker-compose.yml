@@ -1,0 +1,31 @@
+# Local development compose configuration
+# Uncomment and customize build/image settings as each service is initialized.
+
+services:
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: ../infrastructure/docker/frontend.Dockerfile
+  #   ports:
+  #     - "${FRONTEND_PORT:-3000}:3000"
+  #   env_file:
+  #     - .env
+
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: ../infrastructure/docker/backend.Dockerfile
+  #   ports:
+  #     - "${BACKEND_PORT:-8000}:8000"
+  #   env_file:
+  #     - .env
+
+  # ai-services:
+  #   build:
+  #     context: ./ai-services
+  #     dockerfile: ../infrastructure/docker/ai-services.Dockerfile
+  #   ports:
+  #     - "${AI_SERVICES_PORT:-8001}:8001"
+  #   env_file:
+  #     - .env
+
