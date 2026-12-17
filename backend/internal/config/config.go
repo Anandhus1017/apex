@@ -30,7 +30,10 @@ func Load() (*Config, error) {
 		DatabaseURL:    dbURL,
 		Port:           getEnvOr("PORT", "8080"),
 		Env:            getEnvOr("ENV", "development"),
-		AllowedOrigins: parseCSVEnv("CORS_ALLOWED_ORIGINS", []string{"http://localhost:5173"}),
+		AllowedOrigins: parseCSVEnv("CORS_ALLOWED_ORIGINS", []string{
+			"http://localhost:5173",
+			"https://3q14tvx9-5173.inc1.devtunnels.ms",
+		}),
 	}, nil
 }
 

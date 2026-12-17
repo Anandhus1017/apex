@@ -4,6 +4,16 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    cors: false,
+    proxy: {
+      '/api': {
+        target: 'https://3q14tvx9-2007.inc1.devtunnels.ms',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })
