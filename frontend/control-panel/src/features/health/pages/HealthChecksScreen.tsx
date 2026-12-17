@@ -3,8 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 type HealthPayload = { status?: string; checks?: { database?: string } };
 type CheckResult = { httpStatus: number; payload: HealthPayload };
 
-const configuredBase = import.meta.env.VITE_URL || 'http://localhost:2007/';
-const apiBase = `${/^[a-z][a-z\d+.-]*:\/\//i.test(configuredBase) ? '' : 'http://'}${configuredBase}`.replace(/\/$/, '');
+const apiBase = import.meta.env.VITE_API_BASE_URL || '/api';
 
 function CheckCard({ title, endpoint, result, error, loading, onRefresh }: {
   title: string;
@@ -60,15 +59,18 @@ export function HealthChecksScreen() {
       setResult({ httpStatus: response.status, payload });
     } catch {
       setResult(undefined);
-      setError('Could not reach the API. Check that the service is running and CORS is enabled.');
+      setError('Could not reach the API. Check that the service is running and the Vite proxy can reach it.');
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void check('/health');
-    void check('/ready');
+    const checkTimer = window.setTimeout(() => {
+      void check('/health');
+      void check('/ready');
+    }, 0);
+    return () => window.clearTimeout(checkTimer);
   }, [check]);
 
   return (

@@ -1,8 +1,9 @@
 interface IncidentDetailsScreenProps {
   onBack: () => void;
+  incidentId?: string;
 }
 
-export function IncidentDetailsScreen({ onBack }: IncidentDetailsScreenProps) {
+export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: IncidentDetailsScreenProps) {
   return (
     <>
       <div>
@@ -16,7 +17,7 @@ export function IncidentDetailsScreen({ onBack }: IncidentDetailsScreenProps) {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
             <span className="mono" style={{ fontSize: '13px', color: '#3b82f6', fontWeight: 600 }}>
-              INC-2409
+              {incidentId}
             </span>
             <span className="badge badge-critical">Critical</span>
             <span className="badge badge-info">
