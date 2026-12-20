@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Anandhus1017/apex/backend/internal/config"
-	incidentspresentation "github.com/Anandhus1017/apex/backend/internal/modules/incidents/presentation"
+	"github.com/Anandhus1017/apex/backend/telemetry-service/internal/config"
+	incidentspresentation "github.com/Anandhus1017/apex/backend/telemetry-service/internal/modules/incidents/presentation"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

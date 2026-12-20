@@ -6,10 +6,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Anandhus1017/apex/backend/internal/bootstrap"
-	"github.com/Anandhus1017/apex/backend/internal/config"
-	"github.com/Anandhus1017/apex/backend/internal/database"
-	"github.com/Anandhus1017/apex/backend/internal/logger"
+	"github.com/Anandhus1017/apex/backend/telemetry-service/internal/bootstrap"
+	"github.com/Anandhus1017/apex/backend/telemetry-service/internal/config"
+	"github.com/Anandhus1017/apex/backend/telemetry-service/internal/database"
+	"github.com/Anandhus1017/apex/backend/telemetry-service/internal/logger"
 )
 
 func main() {

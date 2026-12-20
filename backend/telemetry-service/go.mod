@@ -1,4 +1,4 @@
-module github.com/Anandhus1017/apex/backend
+module github.com/Anandhus1017/apex/backend/telemetry-service
 
 go 1.27.5
 
