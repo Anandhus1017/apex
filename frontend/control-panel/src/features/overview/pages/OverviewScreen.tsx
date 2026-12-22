@@ -31,7 +31,7 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
           <div className="kpi-label">
             <span>Healthy Services</span>
           </div>
-          <div className="kpi-value mono" style={{ color: '#10b981' }}>
+          <div className="kpi-value mono text-success">
             8
           </div>
           <div className="kpi-meta">2 degraded · 2 critical</div>
@@ -41,7 +41,7 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
           <div className="kpi-label">
             <span>Active Incidents</span>
           </div>
-          <div className="kpi-value mono" style={{ color: '#ef4444' }}>
+          <div className="kpi-value mono text-danger">
             2
           </div>
           <div className="kpi-meta">1 Critical · 1 High severity</div>
@@ -71,48 +71,48 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
             <div className="meter-row">
               <div className="meter-label-row">
                 <span>CPU Utilization</span>
-                <span className="mono" style={{ color: '#f1f5f9', fontWeight: 600 }}>
+                <span className="mono text-primary font-semibold">
                   68.4%
                 </span>
               </div>
               <div className="meter-track">
-                <div className="meter-fill" style={{ width: '68.4%', background: '#3b82f6' }} />
+                <div className="meter-fill meter-fill-info" style={{ width: '68.4%' }} />
               </div>
             </div>
 
             <div className="meter-row">
               <div className="meter-label-row">
                 <span>Memory Utilization</span>
-                <span className="mono" style={{ color: '#f1f5f9', fontWeight: 600 }}>
+                <span className="mono text-primary font-semibold">
                   74.2% (47.5 GB / 64 GB)
                 </span>
               </div>
               <div className="meter-track">
-                <div className="meter-fill" style={{ width: '74.2%', background: '#f59e0b' }} />
+                <div className="meter-fill meter-fill-warning" style={{ width: '74.2%' }} />
               </div>
             </div>
 
             <div className="meter-row">
               <div className="meter-label-row">
                 <span>Disk Usage (/var/lib/postgresql &amp; volumes)</span>
-                <span className="mono" style={{ color: '#10b981', fontWeight: 600 }}>
+                <span className="mono text-success font-semibold">
                   52.0%
                 </span>
               </div>
               <div className="meter-track">
-                <div className="meter-fill" style={{ width: '52%', background: '#10b981' }} />
+                <div className="meter-fill meter-fill-success" style={{ width: '52%' }} />
               </div>
             </div>
 
             <div className="meter-row">
               <div className="meter-label-row">
                 <span>Network Traffic (Ingress / Egress)</span>
-                <span className="mono" style={{ color: '#f1f5f9', fontWeight: 600 }}>
+                <span className="mono text-primary font-semibold">
                   142 MB/s · 0.02% drop
                 </span>
               </div>
               <div className="meter-track">
-                <div className="meter-fill" style={{ width: '38%', background: '#38bdf8' }} />
+                <div className="meter-fill meter-fill-network" style={{ width: '38%' }} />
               </div>
             </div>
           </div>
@@ -135,11 +135,10 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
               <div className="timeline-text">
                 <strong>Critical:</strong> <span className="mono">python-intelligence</span> high p95 latency (1,420ms)
               </div>
-              <div style={{ marginTop: '6px' }}>
+              <div className="timeline-actions">
                 <button
                   type="button"
-                  className="btn"
-                  style={{ padding: '4px 10px', fontSize: '12px' }}
+                  className="btn btn-sm"
                   onClick={onOpenIncidentDetails}
                 >
                   Inspect incident
@@ -186,7 +185,7 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
             </thead>
             <tbody>
               <tr>
-                <td style={{ color: '#f1f5f9', fontWeight: 600 }}>Go Control Plane</td>
+                <td className="cell-title">Go Control Plane</td>
                 <td>Incident lifecycle, ingestion &amp; remediation orchestration</td>
                 <td>
                   <span className="badge badge-healthy">
@@ -199,7 +198,7 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
                 <td className="mono">14 ms</td>
               </tr>
               <tr>
-                <td style={{ color: '#f1f5f9', fontWeight: 600 }}>Python Intelligence Service</td>
+                <td className="cell-title">Python Intelligence Service</td>
                 <td>Anomaly detection &amp; AI root-cause investigation</td>
                 <td>
                   <span className="badge badge-critical">
@@ -207,12 +206,12 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
                     Critical
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#ef4444' }}>91%</td>
+                <td className="mono text-danger">91%</td>
                 <td className="mono">3.8 GB</td>
-                <td className="mono" style={{ color: '#ef4444' }}>1,420 ms</td>
+                <td className="mono text-danger">1,420 ms</td>
               </tr>
               <tr>
-                <td style={{ color: '#f1f5f9', fontWeight: 600 }}>PostgreSQL</td>
+                <td className="cell-title">PostgreSQL</td>
                 <td>Operational state, incidents &amp; remediation history</td>
                 <td>
                   <span className="badge badge-high">
@@ -220,12 +219,12 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
                     Degraded
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#f97316' }}>78%</td>
+                <td className="mono text-high">78%</td>
                 <td className="mono">6.4 GB</td>
                 <td className="mono">94 ms</td>
               </tr>
               <tr>
-                <td style={{ color: '#f1f5f9', fontWeight: 600 }}>Nginx</td>
+                <td className="cell-title">Nginx</td>
                 <td>Reverse proxy &amp; TLS termination</td>
                 <td>
                   <span className="badge badge-healthy">
@@ -238,7 +237,7 @@ export function OverviewScreen({ onOpenIncidents, onOpenIncidentDetails }: Overv
                 <td className="mono">4 ms</td>
               </tr>
               <tr>
-                <td style={{ color: '#f1f5f9', fontWeight: 600 }}>Background Workers</td>
+                <td className="cell-title">Background Workers</td>
                 <td>Async telemetry sync &amp; verification jobs</td>
                 <td>
                   <span className="badge badge-healthy">

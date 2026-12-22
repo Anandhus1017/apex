@@ -28,31 +28,109 @@ const iconShapes: Record<string, ReactNode> = {
   audit: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
   team: <><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></>,
   integrations: <><path d="M8 7V4m8 3V4M8 20v-3m8 3v-3M4 8h3m10 0h3M4 16h3m10 0h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></>,
+  grafana: <><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></>,
+  powerbi: <><path d="M4 20h16"/><rect x="6" y="12" width="3" height="5" rx="0.8"/><rect x="10.5" y="8" width="3" height="9" rx="0.8"/><rect x="15" y="4" width="3" height="13" rx="0.8"/></>,
 };
 
 function NavigationIcon({ name }: { name: string }) {
   return <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconShapes[name] ?? iconShapes.overview}</svg>;
 }
 
-function NavigationEntry({ item, onNavigate }: { item: NavigationItem; onNavigate: () => void }) {
-  const content = <><NavigationIcon name={item.icon}/><span className="nav-item-left">{item.label}</span>{item.badge && <span className={`nav-count ${item.badge === '2' ? 'nav-badge' : ''}`}>{item.badge}</span>}</>;
-  return <NavLink to={item.path} onClick={onNavigate} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>{content}</NavLink>;
+function NavigationEntry({ item, collapsed, onNavigate }: { item: NavigationItem; collapsed: boolean; onNavigate: () => void }) {
+  return (
+    <NavLink
+      to={item.path}
+      onClick={onNavigate}
+      title={collapsed ? item.label : undefined}
+      aria-label={collapsed ? item.label : undefined}
+      data-tooltip={collapsed ? item.label : undefined}
+      className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+    >
+      {({ isActive }) => (
+        <>
+          <NavigationIcon name={item.icon} />
+          <span className="nav-item-left">{item.label}</span>
+          {item.badge && <span className={`nav-count ${item.badge === '2' ? 'nav-badge' : ''}`}>{item.badge}</span>}
+          {isActive && <span className="sr-only"> (current page)</span>}
+        </>
+      )}
+    </NavLink>
+  );
 }
 
-export function Sidebar({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  return <>
-    {open && <button className="drawer-scrim" aria-label="Close navigation" onClick={onNavigate} />}
-    <aside id="primary-navigation" className={`sidebar ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-      <div className="drawer-top"><NavLink className="brand" to="/overview" onClick={onNavigate}><img src={apexLogo} alt="" className="brand-logo"/><span className="brand-text"><span className="brand-name">APEX</span><span className="brand-sub">Reliability platform</span></span></NavLink><button type="button" className="icon-button drawer-close" aria-label="Close navigation" onClick={onNavigate}>×</button></div>
-      <NavLink to="/overview" className="workspace-switcher" onClick={onNavigate}><span className="workspace-mark">A</span><span className="workspace-copy"><small>WORKSPACE</small><strong>Apex Production</strong></span><span className="workspace-caret">⌄</span></NavLink>
-      <nav className="sidebar-nav" aria-label="Main navigation">
-        {navigationSections.map((section) => <section className="nav-section" key={section.label}>
-          <button type="button" className="nav-section-heading" aria-expanded={!collapsed[section.label]} onClick={() => setCollapsed((current) => ({ ...current, [section.label]: !current[section.label] }))}><span>{section.label}</span><span className={`section-chevron ${!collapsed[section.label] ? 'expanded' : ''}`}>⌄</span></button>
-          {!collapsed[section.label] && <div className="nav-section-links">{section.items.map((item: NavigationItem) => <NavigationEntry key={item.path} item={item} onNavigate={onNavigate}/>)}</div>}
-        </section>)}
-      </nav>
-      <div className="sidebar-footer"><div className="cluster-pill"><span><span className="cluster-dot"/>All systems operational</span><span className="mono">prod</span></div><p><span>Control plane</span><span className="mono">v2.14</span></p></div>
-    </aside>
-  </>;
+interface SidebarProps {
+  open: boolean;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
+  onNavigate: () => void;
+}
+
+export function Sidebar({ open, collapsed, onToggleCollapse, onNavigate }: SidebarProps) {
+  const [sectionCollapsed, setSectionCollapsed] = useState<Record<string, boolean>>({});
+  return (
+    <>
+      {open && <button type="button" className="drawer-scrim" aria-label="Close navigation" onClick={onNavigate} />}
+      <aside
+        id="primary-navigation"
+        aria-label="Primary sidebar"
+        className={`sidebar ${open ? 'is-open' : ''} ${collapsed ? 'is-collapsed' : ''}`}
+      >
+        <div className="drawer-top">
+          <NavLink className="brand" to="/overview" onClick={onNavigate} title={collapsed ? 'APEX Platform' : undefined}>
+            <img src={apexLogo} alt="" className="brand-logo" />
+            <span className="brand-text">
+              <span className="brand-name">APEX</span>
+              <span className="brand-sub">Reliability platform</span>
+            </span>
+          </NavLink>
+          <button
+            type="button"
+            className="icon-button sidebar-collapse-btn"
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!collapsed}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            onClick={onToggleCollapse}
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {collapsed ? <path d="m9 18 6-6-6-6" /> : <path d="m15 18-6-6 6-6" />}
+            </svg>
+          </button>
+          <button type="button" className="icon-button drawer-close" aria-label="Close navigation" onClick={onNavigate}>×</button>
+        </div>
+
+        <nav className="sidebar-nav" aria-label="Main navigation">
+          {navigationSections.map((section) => (
+            <section className="nav-section" key={section.label}>
+              {!collapsed && (
+                <button
+                  type="button"
+                  className="nav-section-heading"
+                  aria-expanded={!sectionCollapsed[section.label]}
+                  onClick={() => setSectionCollapsed((current) => ({ ...current, [section.label]: !current[section.label] }))}
+                >
+                  <span>{section.label}</span>
+                  <span className={`section-chevron ${!sectionCollapsed[section.label] ? 'expanded' : ''}`}>⌄</span>
+                </button>
+              )}
+              {(collapsed || !sectionCollapsed[section.label]) && (
+                <div className="nav-section-links">
+                  {section.items.map((item: NavigationItem) => (
+                    <NavigationEntry key={item.path} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="cluster-pill" title={collapsed ? 'All systems operational · prod' : undefined}>
+            <span><span className="cluster-dot" /><span className="cluster-label">All systems operational</span></span>
+            <span className="mono cluster-env">prod</span>
+          </div>
+          <p className="sidebar-version"><span>Control plane</span><span className="mono">v2.14</span></p>
+        </div>
+      </aside>
+    </>
+  );
 }

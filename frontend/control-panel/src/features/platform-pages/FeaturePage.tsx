@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { AssistantChat } from '../intelligence/components/AssistantChat';
 
 type FeatureKey = 'observability' | 'telemetry' | 'grafana' | 'root-cause-analysis' | 'self-healing' | 'runbooks' | 'reliability-policies' | 'maintenance-windows' | 'service-dependencies' | 'infrastructure' | 'deployments' | 'slo-sla' | 'alert-management' | 'incident-reports' | 'audit-logs' | 'team-access' | 'integrations';
@@ -24,7 +25,7 @@ const definitions: Record<FeatureKey, FeatureDefinition> = {
 };
 
 function DependencyMap() {
-  return <div className="dependency-map" role="img" aria-label="Service dependency diagram from Nginx through the API to intelligence and PostgreSQL"><svg viewBox="0 0 760 250" preserveAspectRatio="xMidYMid meet"><defs><marker id="dep-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="#4a6976" strokeWidth="1.2"/></marker></defs><path className="dependency-edge" d="M160 126H275M435 126H550M355 148V190H550" markerEnd="url(#dep-arrow)"/><g className="dependency-node"><rect x="30" y="96" width="130" height="60" rx="10"/><circle cx="50" cy="116" r="4"/><text x="64" y="120">Nginx</text><text className="node-sub" x="50" y="140">Edge proxy</text></g><g className="dependency-node node-healthy"><rect x="275" y="96" width="160" height="60" rx="10"/><circle cx="296" cy="116" r="4"/><text x="310" y="120">Control Plane</text><text className="node-sub" x="296" y="140">Operational API</text></g><g className="dependency-node node-warning"><rect x="550" y="56" width="170" height="60" rx="10"/><circle cx="571" cy="76" r="4"/><text x="585" y="80">Intelligence</text><text className="node-sub" x="571" y="100">Degraded · p95 1.4s</text></g><g className="dependency-node"><rect x="550" y="166" width="170" height="60" rx="10"/><circle cx="571" cy="186" r="4"/><text x="585" y="190">PostgreSQL</text><text className="node-sub" x="571" y="210">Primary database</text></g></svg><div className="dependency-legend"><span><i className="dep-healthy"/>Healthy</span><span><i className="dep-warning"/>Degraded</span><span>Arrow indicates request or data flow</span></div></div>;
+  return <div className="dependency-map" role="img" aria-label="Service dependency diagram from Nginx through the API to intelligence and PostgreSQL"><svg viewBox="0 0 760 250" preserveAspectRatio="xMidYMid meet"><defs><marker id="dep-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="none" stroke="var(--color-border-strong)" strokeWidth="1.2"/></marker></defs><path className="dependency-edge" d="M160 126H275M435 126H550M355 148V190H550" markerEnd="url(#dep-arrow)"/><g className="dependency-node"><rect x="30" y="96" width="130" height="60" rx="10"/><circle cx="50" cy="116" r="4"/><text x="64" y="120">Nginx</text><text className="node-sub" x="50" y="140">Edge proxy</text></g><g className="dependency-node node-healthy"><rect x="275" y="96" width="160" height="60" rx="10"/><circle cx="296" cy="116" r="4"/><text x="310" y="120">Control Plane</text><text className="node-sub" x="296" y="140">Operational API</text></g><g className="dependency-node node-warning"><rect x="550" y="56" width="170" height="60" rx="10"/><circle cx="571" cy="76" r="4"/><text x="585" y="80">Intelligence</text><text className="node-sub" x="571" y="100">Degraded · p95 1.4s</text></g><g className="dependency-node"><rect x="550" y="166" width="170" height="60" rx="10"/><circle cx="571" cy="186" r="4"/><text x="585" y="190">PostgreSQL</text><text className="node-sub" x="571" y="210">Primary database</text></g></svg><div className="dependency-legend"><span><i className="dep-healthy"/>Healthy</span><span><i className="dep-warning"/>Degraded</span><span>Arrow indicates request or data flow</span></div></div>;
 }
 
 function RcaTimeline() {
@@ -32,6 +33,39 @@ function RcaTimeline() {
 }
 
 function FeatureSpecial({ feature }: { feature: FeatureKey | 'ai-assistant' }) {
+  if (feature === 'observability') {
+    return (
+      <section className="card module-card">
+        <div className="card-header">
+          <div>
+            <div className="card-title">Power BI Live Monitoring</div>
+            <div className="card-subtitle">Streaming telemetry, PostgreSQL DirectQuery, and executive SLA scorecards</div>
+          </div>
+          <div className="inline-actions">
+            <span className="badge badge-healthy"><span className="status-dot" />Gateway Online</span>
+            <Link className="btn btn-primary btn-sm" to="/powerbi">Open Power BI →</Link>
+          </div>
+        </div>
+        <div className="powerbi-cap-grid">
+          <article className="powerbi-cap-card">
+            <div className="powerbi-cap-head"><span className="badge badge-neutral mono">Streaming</span><span className="badge badge-healthy"><span className="status-dot" />Active</span></div>
+            <strong className="powerbi-cap-title">Live Telemetry Stream</strong>
+            <p className="powerbi-cap-desc">14.2k events/min pushed from Prometheus to Power BI real-time tiles.</p>
+          </article>
+          <article className="powerbi-cap-card">
+            <div className="powerbi-cap-head"><span className="badge badge-neutral mono">DirectQuery</span><span className="badge badge-healthy"><span className="status-dot" />84 ms</span></div>
+            <strong className="powerbi-cap-title">Operational Incidents Model</strong>
+            <p className="powerbi-cap-desc">Live read-only queries against incident state and SLA compliance tables.</p>
+          </article>
+          <article className="powerbi-cap-card">
+            <div className="powerbi-cap-head"><span className="badge badge-neutral mono">Alerts</span><span className="badge badge-warning"><span className="status-dot" />1 Firing</span></div>
+            <strong className="powerbi-cap-title">Threshold Notifications</strong>
+            <p className="powerbi-cap-desc">Triggered on python-intelligence p95 latency exceeding 500 ms SLA.</p>
+          </article>
+        </div>
+      </section>
+    );
+  }
   if (feature === 'grafana') {
     const grafanaUrl = import.meta.env.VITE_GRAFANA_URL || 'http://localhost:3000';
     return <section className="card module-card grafana-launch-card"><div className="grafana-mark">◩</div><div className="grafana-launch-copy"><div className="card-title">Grafana dashboards</div><p>Explore live metrics, service health, and alert dashboards in your Grafana workspace.</p><div className="grafana-link-status"><span className="status-dot"/>Configured endpoint <code>{grafanaUrl}</code></div></div><a className="btn btn-primary" href={grafanaUrl} target="_blank" rel="noreferrer">Open Grafana <span aria-hidden="true">↗</span></a></section>;

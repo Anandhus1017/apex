@@ -15,8 +15,8 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
       {/* Incident Header */}
       <div className="page-header">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-            <span className="mono" style={{ fontSize: '13px', color: '#3b82f6', fontWeight: 600 }}>
+          <div className="incident-title-row">
+            <span className="mono incident-id-link">
               {incidentId}
             </span>
             <span className="badge badge-critical">Critical</span>
@@ -32,7 +32,7 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="inline-actions">
           <button type="button" className="btn">
             Acknowledge
           </button>
@@ -53,24 +53,13 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
             <span className="badge badge-neutral">Facts</span>
           </div>
 
-          <div style={{ display: 'flex', gap: '12px', marginBottom: '14px', flexWrap: 'wrap' }}>
+          <div className="evidence-pills">
             <span className="badge badge-critical mono">CPU: 91%</span>
             <span className="badge badge-critical mono">P95 Latency: 1,420 ms</span>
             <span className="badge badge-high mono">5xx Rate: 4.80%</span>
           </div>
 
-          <div
-            style={{
-              background: '#090b10',
-              border: '1px solid #1f2433',
-              borderRadius: '8px',
-              padding: '12px',
-              fontSize: '12px',
-              color: '#94a3b8',
-              lineHeight: 1.6,
-            }}
-            className="mono"
-          >
+          <div className="evidence-log mono">
             [14:12:04] ERROR python-intelligence: worker_pool_saturated (active=16/16, queued=42)
             <br />
             [14:12:09] WARN nginx-ingress: upstream timed out (110: Connection timed out)
@@ -79,7 +68,7 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
           </div>
         </div>
 
-        <div className="card" style={{ borderColor: 'rgba(59, 130, 246, 0.35)' }}>
+        <div className="card card-ai-highlight">
           <div className="card-header">
             <div>
               <div className="card-title">AI Investigation</div>
@@ -88,12 +77,12 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
             <span className="badge badge-info mono">Confidence: 87%</span>
           </div>
 
-          <p style={{ fontSize: '13.5px', lineHeight: 1.65, color: '#cbd5e1', marginBottom: '12px' }}>
+          <p className="prose-body">
             <strong>Probable Root Cause:</strong> Concurrent anomaly-scoring requests exceeded the
             configured Uvicorn worker pool (<span className="mono">16</span> workers), causing request
             queuing and upstream Nginx 504 timeouts.
           </p>
-          <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.55 }}>
+          <p className="prose-muted">
             <strong>Affected Components:</strong>{' '}
             <span className="mono">python-intelligence</span>, <span className="mono">nginx-ingress</span>
           </p>
@@ -111,28 +100,20 @@ export function IncidentDetailsScreen({ onBack, incidentId = 'INC-2409' }: Incid
             <span className="badge badge-warning">Approval Required</span>
           </div>
 
-          <div
-            style={{
-              background: '#151926',
-              border: '1px solid #2d3548',
-              borderRadius: '8px',
-              padding: '14px',
-              marginBottom: '14px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-              <strong style={{ fontSize: '13.5px', color: '#f1f5f9' }}>
+          <div className="recommendation-box">
+            <div className="recommendation-head">
+              <strong className="recommendation-title">
                 Scale python-intelligence replicas (2 → 4)
               </strong>
               <span className="badge badge-healthy">Low Risk</span>
             </div>
-            <p style={{ fontSize: '12.5px', color: '#94a3b8', lineHeight: 1.5 }}>
+            <p className="recommendation-desc">
               Doubles available worker capacity to clear the 42-request backlog and restore p95 latency
               below 250 ms.
             </p>
           </div>
 
-          <div style={{ fontSize: '12.5px', color: '#64748b' }}>
+          <div className="meta-note">
             <strong>Remediation History:</strong> No automated actions executed yet for INC-2409.
           </div>
         </div>

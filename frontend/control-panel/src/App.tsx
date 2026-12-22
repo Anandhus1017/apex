@@ -10,6 +10,7 @@ const IncidentDetailsScreen = lazy(() => import('./features/incidents/pages/Inci
 const SettingsScreen = lazy(() => import('./features/settings/pages/SettingsScreen').then((module) => ({ default: module.SettingsScreen })));
 const HealthChecksScreen = lazy(() => import('./features/health/pages/HealthChecksScreen').then((module) => ({ default: module.HealthChecksScreen })));
 const AiWorkspaceScreen = lazy(() => import('./features/intelligence/pages/AiWorkspaceScreen').then((module) => ({ default: module.AiWorkspaceScreen })));
+const PowerBiScreen = lazy(() => import('./features/observability/pages/PowerBiScreen').then((module) => ({ default: module.PowerBiScreen })));
 const FeaturePage = lazy(() => import('./features/platform-pages/FeaturePage').then((module) => ({ default: module.FeaturePage })));
 
 function OverviewPage() {
@@ -42,6 +43,7 @@ export function App() {
       <Route index element={<Navigate to="/overview" replace/>}/>
       <Route path="overview" element={<OverviewPage/>}/>
       <Route path="observability" element={<FeatureRoute feature="observability"/>}/>
+      <Route path="powerbi" element={<PowerBiScreen/>}/>
       <Route path="telemetry" element={<FeatureRoute feature="telemetry"/>}/>
       <Route path="grafana" element={<FeatureRoute feature="grafana"/>}/>
       <Route path="incidents" element={<IncidentsPage/>}/>

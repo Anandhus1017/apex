@@ -6,7 +6,7 @@ export function ServicesScreen() {
           <h1>Monitored Services</h1>
           <p>Logical application components monitored by APEX across production and staging.</p>
         </div>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div className="inline-actions">
           <span className="badge badge-healthy">8 Healthy</span>
           <span className="badge badge-high">2 Degraded</span>
           <span className="badge badge-critical">2 Critical</span>
@@ -31,8 +31,8 @@ export function ServicesScreen() {
             <tbody>
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Go Control Plane</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Operational API &amp; remediation engine</div>
+                  <div className="cell-title">Go Control Plane</div>
+                  <div className="cell-subtitle">Operational API &amp; remediation engine</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -50,8 +50,8 @@ export function ServicesScreen() {
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Python Intelligence Service</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Anomaly detection &amp; RCA pipeline</div>
+                  <div className="cell-title">Python Intelligence Service</div>
+                  <div className="cell-subtitle">Anomaly detection &amp; RCA pipeline</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -60,17 +60,17 @@ export function ServicesScreen() {
                     Critical
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#ef4444' }}>91% / 3.8 GB</td>
+                <td className="mono text-danger">91% / 3.8 GB</td>
                 <td className="mono">68 req/s</td>
-                <td className="mono" style={{ color: '#ef4444' }}>4.80%</td>
-                <td className="mono" style={{ color: '#ef4444' }}>1,420 ms</td>
+                <td className="mono text-danger">4.80%</td>
+                <td className="mono text-danger">1,420 ms</td>
                 <td className="mono">12s ago</td>
               </tr>
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>PostgreSQL</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Primary operational database</div>
+                  <div className="cell-title">PostgreSQL</div>
+                  <div className="cell-subtitle">Primary operational database</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -79,7 +79,7 @@ export function ServicesScreen() {
                     Degraded
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#f97316' }}>78% / 6.4 GB</td>
+                <td className="mono text-high">78% / 6.4 GB</td>
                 <td className="mono">1,240 q/s</td>
                 <td className="mono">0.12%</td>
                 <td className="mono">94 ms</td>
@@ -88,8 +88,8 @@ export function ServicesScreen() {
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Nginx</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Edge reverse proxy &amp; TLS</div>
+                  <div className="cell-title">Nginx</div>
+                  <div className="cell-subtitle">Edge reverse proxy &amp; TLS</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -107,8 +107,8 @@ export function ServicesScreen() {
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Background Workers</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Async telemetry &amp; verification</div>
+                  <div className="cell-title">Background Workers</div>
+                  <div className="cell-subtitle">Async telemetry &amp; verification</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -126,8 +126,8 @@ export function ServicesScreen() {
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Prometheus</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Time-series metrics &amp; alerting</div>
+                  <div className="cell-title">Prometheus</div>
+                  <div className="cell-subtitle">Time-series metrics &amp; alerting</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>
@@ -145,8 +145,8 @@ export function ServicesScreen() {
 
               <tr>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>Loki</div>
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>Centralized log aggregation</div>
+                  <div className="cell-title">Loki</div>
+                  <div className="cell-subtitle">Centralized log aggregation</div>
                 </td>
                 <td className="mono">prod</td>
                 <td>

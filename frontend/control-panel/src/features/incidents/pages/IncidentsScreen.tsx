@@ -16,13 +16,12 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
         </span>
       </div>
 
-      <div className="card" style={{ padding: '14px 16px' }}>
-        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+      <div className="card filter-card">
+        <div className="filter-bar">
           <input
-            className="input"
+            className="input filter-search"
             type="text"
             placeholder="Search incidents by ID, title, or component..."
-            style={{ flex: '1 1 260px' }}
           />
           <select className="input" defaultValue="all">
             <option value="all">Severity: All</option>
@@ -61,14 +60,14 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
             </thead>
             <tbody>
               <tr className="row-clickable" onClick={onOpenIncidentDetails}>
-                <td className="mono" style={{ color: '#3b82f6', fontWeight: 600 }}>
+                <td className="mono text-info font-semibold">
                   INC-2409
                 </td>
                 <td>
                   <span className="badge badge-critical">Critical</span>
                 </td>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>
+                  <div className="cell-title">
                     Python Intelligence Service p95 latency spike &amp; 5xx errors
                   </div>
                 </td>
@@ -79,20 +78,20 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
                     Investigating
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#3b82f6' }}>Completed (87%)</td>
+                <td className="mono text-info">Completed (87%)</td>
                 <td className="mono">14:12 UTC</td>
                 <td className="mono">14:19 UTC</td>
               </tr>
 
               <tr className="row-clickable" onClick={onOpenIncidentDetails}>
-                <td className="mono" style={{ color: '#3b82f6', fontWeight: 600 }}>
+                <td className="mono text-info font-semibold">
                   INC-2408
                 </td>
                 <td>
                   <span className="badge badge-high">High</span>
                 </td>
                 <td>
-                  <div style={{ color: '#f1f5f9', fontWeight: 600 }}>
+                  <div className="cell-title">
                     PostgreSQL connection pool saturation above 90%
                   </div>
                 </td>
@@ -103,18 +102,18 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
                     Acknowledged
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#94a3b8' }}>In Progress</td>
+                <td className="mono text-secondary">In Progress</td>
                 <td className="mono">13:48 UTC</td>
                 <td className="mono">14:05 UTC</td>
               </tr>
 
               <tr className="row-clickable" onClick={onOpenIncidentDetails}>
-                <td className="mono" style={{ color: '#94a3b8' }}>INC-2407</td>
+                <td className="mono text-secondary">INC-2407</td>
                 <td>
                   <span className="badge badge-warning">Warning</span>
                 </td>
                 <td>
-                  <div style={{ color: '#cbd5e1', fontWeight: 500 }}>
+                  <div className="cell-title-muted">
                     Nginx worker connection limit approached
                   </div>
                 </td>
@@ -125,18 +124,18 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
                     Resolved
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#10b981' }}>Verified</td>
+                <td className="mono text-success">Verified</td>
                 <td className="mono">11:20 UTC</td>
                 <td className="mono">11:42 UTC</td>
               </tr>
 
               <tr className="row-clickable" onClick={onOpenIncidentDetails}>
-                <td className="mono" style={{ color: '#94a3b8' }}>INC-2406</td>
+                <td className="mono text-secondary">INC-2406</td>
                 <td>
                   <span className="badge badge-neutral">Low</span>
                 </td>
                 <td>
-                  <div style={{ color: '#cbd5e1', fontWeight: 500 }}>
+                  <div className="cell-title-muted">
                     Loki ingestion buffer utilization elevated
                   </div>
                 </td>
@@ -147,7 +146,7 @@ export function IncidentsScreen({ onOpenIncidentDetails }: IncidentsScreenProps)
                     Resolved
                   </span>
                 </td>
-                <td className="mono" style={{ color: '#10b981' }}>Verified</td>
+                <td className="mono text-success">Verified</td>
                 <td className="mono">Yesterday</td>
                 <td className="mono">Yesterday</td>
               </tr>

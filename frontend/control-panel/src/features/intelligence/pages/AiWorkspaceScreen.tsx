@@ -1,9 +1,11 @@
+import { PowerBiForecastPanel } from '../components/PowerBiForecastPanel';
+
 type AiPage = 'anomaly' | 'predictions' | 'forecast' | 'ai-settings';
 
 const pageCopy: Record<AiPage, { title: string; description: string }> = {
   anomaly: { title: 'Anomaly detection', description: 'Spot unusual behavior across your services before it becomes an incident.' },
   predictions: { title: 'Predictions', description: 'See emerging reliability risks and the signals shaping each prediction.' },
-  forecast: { title: 'Forecast', description: 'Explore where resource demand is heading across your production environment.' },
+  forecast: { title: 'Power BI Forecasting', description: 'Interactive demand & SLA forecasting powered by live Power BI streaming telemetry.' },
   'ai-settings': { title: 'AI settings', description: 'Configure how APEX investigates signals and presents its recommendations.' },
 };
 
@@ -38,12 +40,7 @@ export function AiWorkspaceScreen({ page }: { page: AiPage }) {
         </section>
       </>}
 
-      {page === 'forecast' && <>
-        <div className="ai-summary-grid"><article className="card ai-stat"><span>Forecast window</span><strong>24 hours</strong><small>Hourly resource estimates</small></article><article className="card ai-stat"><span>Projected CPU peak</span><strong>78%</strong><small>Expected around 16:00 UTC</small></article><article className="card ai-stat"><span>Capacity outlook</span><strong className="signal-green">Within limits</strong><small>Current allocation is sufficient</small></article></div>
-        <section className="card ai-content-card"><div className="card-header"><div><div className="card-title">Resource forecast</div><div className="card-subtitle">Projected utilization · next 24 hours</div></div><span className="badge badge-neutral">All services</span></div>
-          <div className="forecast-plot"><div className="forecast-y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><svg viewBox="0 0 800 240" preserveAspectRatio="none" role="img" aria-label="CPU forecast trend rises gradually, peaks near 78 percent, then eases"><defs><linearGradient id="forecastFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#42d6c7" stopOpacity=".22"/><stop offset="1" stopColor="#42d6c7" stopOpacity="0"/></linearGradient></defs><path className="forecast-area" d="M0 170 C60 160 80 155 130 157 S210 143 260 146 S340 124 390 130 S470 108 520 116 S590 91 650 100 S735 75 800 84 L800 240 L0 240Z"/><path className="forecast-line" d="M0 170 C60 160 80 155 130 157 S210 143 260 146 S340 124 390 130 S470 108 520 116 S590 91 650 100 S735 75 800 84"/><path className="forecast-range" d="M0 155 C60 145 80 140 130 142 S210 128 260 131 S340 109 390 115 S470 93 520 101 S590 76 650 85 S735 60 800 69 M0 185 C60 175 80 170 130 172 S210 158 260 161 S340 139 390 145 S470 123 520 131 S590 106 650 115 S735 90 800 99"/></svg></div><div className="forecast-x"><span>Now</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><div className="forecast-legend"><span><i />CPU utilization</span><span><i />Expected range</span></div>
-        </section>
-      </>}
+      {page === 'forecast' && <PowerBiForecastPanel />}
 
       {page === 'ai-settings' && <>
         <section className="card ai-content-card settings-ai-card"><div className="card-header"><div><div className="card-title">Investigation behavior</div><div className="card-subtitle">Set the evidence and confidence thresholds used by APEX Intelligence.</div></div></div>
